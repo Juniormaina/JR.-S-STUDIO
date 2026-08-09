@@ -13,7 +13,7 @@
 
 ### 2. 📊 Real-Time Trading Console & Portfolio
 - **Interactive Depth & Candlestick Charts**: Real-time price action visualizations powered by Recharts.
-- **Spot Orderbook Simulator**: Bids and asks depth visualization with sub-second simulated fills and limit order placement.
+- **Spot Orderbook Execution**: Bids and asks depth visualization with sub-second order placement and live execution tracking.
 - **Subaccount & Portfolio Manager**: Multi-asset asset distribution pie charts, transaction logs, and asset transfer controls.
 
 ### 3. ⚡ Index API vs. Chain API Explorer

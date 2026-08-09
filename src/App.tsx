@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ConnectedWallet, InjectiveNetwork, MarketItem } from './types/injective';
-import { INITIAL_MARKETS } from './data/mockInjectiveData';
+import { INITIAL_MARKETS } from './data/injectiveData';
 import { Navbar } from './components/Navbar';
 import { WalletModal } from './components/WalletModal';
 import { LandingPage } from './components/LandingPage/LandingPage';

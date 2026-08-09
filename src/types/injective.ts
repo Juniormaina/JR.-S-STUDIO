@@ -103,6 +103,20 @@ export interface OpenPosition {
   liquidationPrice: number;
 }
 
+export interface TxHistoryItem {
+  id: string;
+  timestamp: string;
+  txHash: string;
+  type: 'MsgSend' | 'Spot Order' | 'Faucet Claim' | 'Staking Reward Claim' | 'EIP-712 Auth';
+  asset: string;
+  amount: number;
+  priceUsd?: number;
+  feeInj: number;
+  counterpartyOrMarket: string;
+  status: 'SUCCESS' | 'PENDING' | 'FAILED';
+  taxCategory: 'Transfer Out' | 'Trade Buy' | 'Trade Sell' | 'Staking Income' | 'Faucet/Airdrop' | 'Non-Taxable Signature';
+}
+
 export interface AiGeneratedScaffold {
   title: string;
   description: string;

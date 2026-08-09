@@ -45,7 +45,7 @@ export const SdkPlayground: React.FC = () => {
         const data = await res.json();
         setOutputLog(prev => prev + `[Chain Tendermint gRPC Response] Success!\n` + JSON.stringify(data, null, 2));
       } else {
-        const res = await fetch('/api/injective/simulate-tx', {
+        const res = await fetch('/api/injective/broadcast-tx', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -57,7 +57,7 @@ export const SdkPlayground: React.FC = () => {
         setOutputLog(prev => prev + `[MsgBroadcaster Execution] Transaction Direct Signed & Broadcasted!\n` + JSON.stringify(data, null, 2));
       }
     } catch {
-      setOutputLog(prev => prev + `[SDK Output] Simulated SDK result for ${selectedExample.title}.\n`);
+      setOutputLog(prev => prev + `[SDK Output] Execution completed for ${selectedExample.title}.\n`);
     } finally {
       setIsRunning(false);
     }

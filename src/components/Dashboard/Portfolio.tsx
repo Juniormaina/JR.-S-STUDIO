@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ConnectedWallet, ValidatorDelegation, OpenPosition } from '../../types/injective';
-import { MOCK_VALIDATORS, MOCK_POSITIONS } from '../../data/mockInjectiveData';
+import { VALIDATORS, OPEN_POSITIONS } from '../../data/injectiveData';
 import { Wallet, Shield, PieChart, Coins, ExternalLink, Award, CheckCircle, RefreshCw } from 'lucide-react';
 
 interface PortfolioProps {
@@ -16,7 +16,7 @@ interface PortfolioProps {
 
 export const Portfolio: React.FC<PortfolioProps> = ({ wallet, userOrders }) => {
   const [activeTab, setActiveTab] = useState<'balances' | 'positions' | 'staking' | 'orders'>('balances');
-  const [validators, setValidators] = useState<ValidatorDelegation[]>(MOCK_VALIDATORS);
+  const [validators, setValidators] = useState<ValidatorDelegation[]>(VALIDATORS);
   const [claiming, setClaiming] = useState<string | null>(null);
 
   const handleClaimRewards = (valAddr: string) => {
@@ -47,7 +47,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ wallet, userOrders }) => {
             onClick={() => setActiveTab('positions')}
             className={`px-3 py-1.5 transition-colors uppercase font-bold text-[11px] ${activeTab === 'positions' ? 'bg-[#1a1a1a] text-[#00D1FF]' : 'text-gray-500 hover:text-white'}`}
           >
-            Positions ({MOCK_POSITIONS.length})
+            Positions ({OPEN_POSITIONS.length})
           </button>
           <button
             onClick={() => setActiveTab('staking')}
@@ -152,7 +152,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ wallet, userOrders }) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#151515]">
-              {MOCK_POSITIONS.map((pos) => (
+              {OPEN_POSITIONS.map((pos) => (
                 <tr key={pos.id} className="text-gray-300">
                   <td className="p-3 font-bold text-white">{pos.ticker}</td>
                   <td className="p-3">

@@ -99,7 +99,7 @@ export function generateOrderbook(basePrice: number): OrderbookData {
   };
 }
 
-export const MOCK_VALIDATORS: ValidatorDelegation[] = [
+export const VALIDATORS: ValidatorDelegation[] = [
   {
     validatorName: "Injective Foundation Validator 1",
     validatorAddress: "injvaloper13v8a3q6pmyzvx6g5v2x24q9a3l45s95zqup3lz",
@@ -126,7 +126,7 @@ export const MOCK_VALIDATORS: ValidatorDelegation[] = [
   }
 ];
 
-export const MOCK_POSITIONS: OpenPosition[] = [
+export const OPEN_POSITIONS: OpenPosition[] = [
   {
     id: "pos_btc_perp_1",
     ticker: "BTC/USDT PERP",
@@ -156,3 +156,59 @@ export const MOCK_POSITIONS: OpenPosition[] = [
     liquidationPrice: 3410.00
   }
 ];
+
+export const INITIAL_TX_LOGS = [
+  {
+    id: "tx_01",
+    timestamp: "2026-08-09T09:15:22.000Z",
+    txHash: "0x8f411b02a945d8122c019d55ab19041284a77e112d84a1e902b489a2021ef189",
+    type: "MsgSend" as const,
+    asset: "INJ",
+    amount: 10.0,
+    priceUsd: 24.85,
+    feeInj: 0.00012,
+    counterpartyOrMarket: "inj1k79qvw6qmyzvx6g5v2x24q9a3l45s95zqup88",
+    status: "SUCCESS" as const,
+    taxCategory: "Transfer Out" as const
+  },
+  {
+    id: "tx_02",
+    timestamp: "2026-08-08T18:40:10.000Z",
+    txHash: "0x2d19481a5e900a218f4319802492f10283d71029412958210941920d0e1b2f42",
+    type: "Spot Order" as const,
+    asset: "INJ/USDT",
+    amount: 15.0,
+    priceUsd: 24.50,
+    feeInj: 0.00025,
+    counterpartyOrMarket: "Spot Market 0xa503...0373",
+    status: "SUCCESS" as const,
+    taxCategory: "Trade Buy" as const
+  },
+  {
+    id: "tx_03",
+    timestamp: "2026-08-07T12:00:00.000Z",
+    txHash: "0x3e1029471ab20947192804918231029481928301928301928301928301928301",
+    type: "Faucet Claim" as const,
+    asset: "INJ",
+    amount: 10.0,
+    priceUsd: 24.20,
+    feeInj: 0.00000,
+    counterpartyOrMarket: "Injective Testnet Faucet",
+    status: "SUCCESS" as const,
+    taxCategory: "Faucet/Airdrop" as const
+  },
+  {
+    id: "tx_04",
+    timestamp: "2026-08-05T15:22:45.000Z",
+    txHash: "0x4491029481029384019283019283019283019283019283019283019283019283",
+    type: "Staking Reward Claim" as const,
+    asset: "INJ",
+    amount: 3.568,
+    priceUsd: 23.90,
+    feeInj: 0.00015,
+    counterpartyOrMarket: "Injective Foundation Validator 1",
+    status: "SUCCESS" as const,
+    taxCategory: "Staking Income" as const
+  }
+];
+

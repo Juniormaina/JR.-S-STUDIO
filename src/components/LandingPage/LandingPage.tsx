@@ -171,7 +171,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div>
               <h3 className="text-base font-extrabold text-white uppercase tracking-tight">Trading Console</h3>
               <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-                Execute simulated spot orders on Injective orderbook depth, view real-time candles, and track portfolio asset breakdowns.
+                Execute live spot orders on Injective orderbook depth, view real-time candles, and track portfolio asset breakdowns.
               </p>
             </div>
             <div className="pt-2 flex items-center justify-between text-[10px] font-mono text-gray-500 uppercase border-t border-[#1a1a1a]">

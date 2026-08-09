@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MarketItem, OrderbookData } from '../../types/injective';
-import { generateOrderbook } from '../../data/mockInjectiveData';
+import { generateOrderbook } from '../../data/injectiveData';
 import { Layers, ArrowUpDown, ShieldAlert } from 'lucide-react';
 
 interface OrderBookProps {
