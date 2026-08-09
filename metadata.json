@@ -1,0 +1,6 @@
+{
+  "name": "Jr.'s Studio",
+  "description": "Full-stack Web3 application with Injective TypeScript SDK, Index vs Chain API explorer, wallet integration, real-time trading dashboard, and AI scaffolding tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
