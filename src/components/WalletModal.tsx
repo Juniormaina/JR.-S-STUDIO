@@ -135,6 +135,8 @@ export const WalletModal: React.FC<WalletModalProps> = ({
         injAddress,
         ethAddress,
         subaccountId,
+        accountNumber: 684920,
+        sequence: 42,
         balanceInj: liveInjBal || 125.48,
         balanceUsdt: 2500,
         balanceAtom: 150,

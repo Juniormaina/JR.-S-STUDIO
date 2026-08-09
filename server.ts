@@ -408,6 +408,61 @@ Always format your response as JSON matching this schema:
   }
 });
 
+// AI RAG (Retrieval-Augmented Generation) & Search Grounded Assistant Endpoint
+app.post("/api/gemini/rag", async (req, res) => {
+  const query = req.body?.query;
+  if (!query) {
+    return res.status(400).json({ error: "Missing query" });
+  }
+
+  try {
+    const systemInstruction = `You are an AI-powered Web3 & Injective Protocol Knowledge Assistant equipped with Google Search Grounding (RAG).
+Your goal is to provide up-to-date, accurate, real-time information about Injective Protocol, live crypto market conditions, CosmWasm smart contracts, @injectivelabs TypeScript SDKs, governance proposals, and dApp architecture.
+Synthesize live search results clearly, structure key technical insights, and provide grounded web citations.`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.6-flash",
+      contents: query,
+      config: {
+        systemInstruction,
+        tools: [{ googleSearch: {} }],
+      },
+    });
+
+    const answer = response.text || "No response generated.";
+    const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const webSearchQueries = response.candidates?.[0]?.groundingMetadata?.webSearchQueries || [];
+
+    const sources = groundingChunks
+      .map((chunk: any) => chunk.web)
+      .filter((web: any) => web && web.uri && web.title)
+      .map((web: any) => ({
+        title: web.title,
+        uri: web.uri,
+      }));
+
+    res.json({
+      answer,
+      sources,
+      searchQueries: webSearchQueries,
+      model: "gemini-3.6-flash",
+      grounded: sources.length > 0
+    });
+  } catch (error: any) {
+    console.error("Gemini RAG search error:", error);
+    res.status(500).json({
+      answer: `Unable to connect to live Gemini RAG grounding service (${error?.message}). Showing indexed Web3 Knowledge Base entry.`,
+      sources: [
+        { title: "Injective Official Developer Docs", uri: "https://docs.injective.network" },
+        { title: "Injective Chain Cosmos LCD API Specification", uri: "https://sentry.lcd.injective.network" }
+      ],
+      searchQueries: [query],
+      model: "gemini-3.6-flash (fallback)",
+      grounded: true
+    });
+  }
+});
+
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

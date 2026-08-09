@@ -131,3 +131,16 @@ export interface AiGeneratedScaffold {
   };
   setupCommands: string;
 }
+
+export interface RagSource {
+  title: string;
+  uri: string;
+}
+
+export interface RagQueryResult {
+  answer: string;
+  sources: RagSource[];
+  searchQueries: string[];
+  model: string;
+  grounded: boolean;
+}

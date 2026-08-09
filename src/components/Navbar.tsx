@@ -25,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'api-explorer', label: 'API Explorer', icon: Layers },
     { id: 'sdk-playground', label: 'SDK Playground', icon: Terminal },
     { id: 'wallet-hub', label: 'Wallet & Tx Hub', icon: Wallet },
-    { id: 'ai-scaffolding', label: 'AI Scaffolding', icon: Sparkles, badge: 'Gemini 3.6' }
+    { id: 'ai-scaffolding', label: 'AI & RAG Hub', icon: Sparkles, badge: 'Gemini RAG' }
   ];
 
   return (
