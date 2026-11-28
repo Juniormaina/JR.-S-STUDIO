@@ -63,7 +63,10 @@ app.post('/api/explain', async (req, res) => {
 });
 
 async function start() {
-  if (process.env.NODE_ENV !== 'production') {
+  // `npm start` runs the bundled dist/server.cjs. Detect that so it serves the built app without
+  // needing NODE_ENV to be set (setting env vars in npm scripts differs between Windows and macOS/Linux).
+  const bundled = typeof __filename !== 'undefined' && /dist[\\/]server\.cjs$/.test(__filename);
+  if (process.env.NODE_ENV !== 'production' && !bundled) {
     const vite = await createViteServer({ server: { middlewareMode: true }, appType: 'spa' });
     app.use(vite.middlewares);
   } else {

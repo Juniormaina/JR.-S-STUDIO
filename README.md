@@ -2,82 +2,84 @@
 
 Describe a smart contract in plain English or Kiswahili, understand it, deploy it to the **Avalanche Fuji testnet**, and use it, with no code required. Built for students, newcomers and vibe coders.
 
-> Independent community project, not an official Avalanche product. **Testnet only.** AI-written contracts are unaudited.
+> Independent community project, not an official Avalanche product. **Testnet only.** AI-written contracts are unaudited and must not be used with real money.
 
 ## What it does
 
 | Feature | What you get |
 |---|---|
-| **Describe → Build → Deploy** | Write what you want in words. The AI writes the contract, it is compiled and checked (compile errors are fed back to the AI for up to 3 automatic fixes), and you see a plain-language summary: what it does, who controls it, what can go wrong. Deploy to Fuji with your wallet. |
-| **Templates (work without AI)** | Greeter, Attestation Registry (single hashes and Merkle-batch anchoring), Escrow, Chama (rotating savings). |
-| **Use it without code** | After deploying, a page is generated from the contract's ABI so you can read and write to it. |
-| **Explain this** | Paste an error or a Fuji transaction hash and get a plain explanation. Common errors are explained offline in English and Kiswahili; the AI handles the rest. |
+| **Describe → Build → Deploy** | Write what you want in words. The AI writes the contract and it is compiled and checked (compile errors are fed back to the AI for up to 3 automatic fixes). You see a plain-language summary first: what it does, who controls it, what can go wrong. Then deploy to Fuji with your wallet. |
+| **Templates (no AI needed)** | Greeter, Attestation Registry (single hashes and Merkle-batch anchoring), Escrow, Chama (rotating savings). |
+| **Use it without code** | After deploying, a page is generated from the contract so you can read and write to it. |
+| **Explain this** | Paste an error or a Fuji transaction hash and get a plain explanation and next steps. Common errors work offline in English and Kiswahili; the AI handles the rest. |
 | **Next steps** | Links to the official [Avalanche Builder Hub](https://build.avax.network/console) for the faucet, L1 creation, nodes, Academy and docs. |
 
 ### What it deliberately does not do
 Creating L1s, running nodes, staking, bridging, the faucet and precompile tools already exist in the Avalanche Builder Hub. This project links to them instead of copying them.
 
-## Run it in VS Code
+## Quick start
 
 Requires Node.js 20+.
 
 ```bash
 npm install
-cp .env.example .env     # then edit .env
+cp .env.example .env     # Windows: copy .env.example .env
 npm run dev              # http://localhost:3000
 ```
 
-In `.env`:
+Edit `.env`:
 
-- `GEMINI_API_KEY` enables describe-a-contract and AI explanations (templates and the rule-based explainer work without it).
-- `PRIVATE_KEY` is only for the command-line deploy below.
+| Variable | Needed for |
+|---|---|
+| `GEMINI_API_KEY` | Describe-a-contract and AI explanations. Templates, compile, deploy and the offline explainer work without it. |
+| `PRIVATE_KEY` | Command-line deploys only. **Throwaway Fuji testnet key, never a mainnet key or seed phrase.** |
+| `FUJI_RPC_URL`, `FUJI_EXPLORER_URL` | Optional overrides for the scripts (`VITE_FUJI_RPC_URL`, `VITE_FUJI_EXPLORER_URL` for the app). |
+| `GEMINI_MODEL`, `PORT` | Optional. |
 
-### Deploy from your machine (command line)
-
-Use a **throwaway wallet that only holds Fuji test AVAX**. Never put a mainnet key or a seed phrase in `.env`. The key is read locally, never printed, never sent anywhere except to sign your transaction, and `.env` is git-ignored.
-
-1. Get test AVAX for that wallet from the faucet in the [Builder Console](https://build.avax.network/console).
-2. Check without sending anything:
-   ```bash
-   npm run deploy -- greeter "Hello Avalanche" --dry-run
-   ```
-3. Deploy:
-   ```bash
-   npm run deploy -- greeter "Hello Avalanche"
-   npm run deploy -- attestation-registry
-   npm run deploy -- escrow 0xWORKER 0xARBITER --value 0.1
-   npm run deploy -- chama '["0xA…","0xB…","0xC…"]' 100000000000000000
-   npm run deploy -- ./MyContract.sol            # your own single-file contract (no imports)
-   ```
-   Results are saved to `deployments/fuji.json` (git-ignored).
-
-### Deploy from the browser
-Connect Core or MetaMask, switch to Fuji, and deploy from the Build tab. The wallet signs; the server never sees a key.
+### Deploy to Fuji
+- **Browser:** connect Core or MetaMask, switch to Fuji, deploy from the Build tab. The wallet signs; the server never sees a key.
+- **Command line** (key read locally from `.env`, never printed):
+  ```bash
+  npm run deploy -- greeter "Hello Avalanche" --dry-run   # check without sending
+  npm run deploy -- greeter "Hello Avalanche"
+  npm run deploy -- escrow 0xWORKER 0xARBITER --value 0.1
+  npm run deploy -- chama 0xA,0xB,0xC 100000000000000000
+  npm run deploy -- ./MyContract.sol
+  ```
+  Get free test AVAX from the faucet in the [Builder Console](https://build.avax.network/console). Full steps and troubleshooting: [docs/deploying.md](docs/deploying.md).
 
 ## Scripts
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the app and API |
-| `npm test` | Contract and helper tests (local in-memory chain) |
+| `npm run dev` | Start the app and API with hot reload |
+| `npm test` | Contract and helper tests (in-memory chain) |
 | `npm run compile` | Compile all templates and print warnings |
 | `npm run deploy -- …` | Deploy to Fuji from your machine |
 | `npm run lint` | Type-check |
-| `npm run build` / `npm start` | Production build and server |
+| `npm run build` then `npm start` | Production build and server |
 
-## How it is built
+## Documentation
 
-- `contracts/templates/` — the Solidity templates.
-- `server/` — Express API: compile (solc-js, no network needed), AI generation with a compile-and-repair loop, error explanations.
-- `shared/` — code used by both the server and the browser: chain config, argument parsing, offline error rules.
-- `src/` — React + Tailwind interface, `viem` for wallet and chain access.
-- `scripts/` — command-line compile and deploy.
-- `tests/` — Vitest, using an in-memory Ganache chain.
+| Document | Contents |
+|---|---|
+| [docs/deploying.md](docs/deploying.md) | Browser and command-line deploys, troubleshooting table |
+| [docs/templates.md](docs/templates.md) | Each template's functions, roles and limitations |
+| [docs/architecture.md](docs/architecture.md) | How the pieces fit, the AI repair loop, folder map, testing approach |
+| [docs/api.md](docs/api.md) | The server's HTTP endpoints |
+| [docs/security.md](docs/security.md) | Key handling, AI risks, what to add before exposing the server |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Adding templates and error explanations, conventions |
 
-## Known limits
+## Status and known limits
 
-- Fuji explorer links use `https://explorer-test.avax.network/c-chain`; if its URL layout changes, edit `shared/chain.ts` or set `VITE_FUJI_EXPLORER_URL`.
-- Generated contracts must be a single file with no imports.
-- The Kiswahili text is a first draft and should be reviewed by a native speaker. The interface labels are English; the language switch applies to explanations.
+- **Tested:** contracts on an in-memory chain, the compiler and helpers (19 tests), and a browser run with a mock wallet on a local chain. **Not covered by automated tests:** live AI calls and real Fuji deployments.
+- The Fuji explorer URL layout (`shared/chain.ts`) is taken from the Avalanche docs and not verified against every page type. Override it if links 404.
+- Generated contracts must be one file with no imports.
+- Kiswahili text is a first draft and needs review by a native speaker. Interface labels are English; the language switch applies to explanations.
 - Static checks flag a few risky patterns but are **not** a security audit.
-- Ganache (tests only) is no longer maintained; swap in another in-process EVM if it becomes a problem.
+- There is no rate limiting. Run the server locally, or see [docs/security.md](docs/security.md) before hosting it.
+- Ganache (used in tests only) is no longer maintained; swap in another in-process EVM if it becomes a problem.
+- No license file has been added yet. Choose one before accepting outside contributions.
+
+## Ideas for later
+Feed Avalanche's published `llms.txt` docs to the AI so generated contracts follow current guidance; more templates (crowdfund, vesting, ticketing); a review step before any mainnet option exists.
