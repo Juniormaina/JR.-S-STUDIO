@@ -1,89 +1,83 @@
-# Jr.'s Studio — Injective Web3 Developer Console & Trading Platform
+# Jr.'s Studio — an on-ramp for Avalanche builders
 
-**Jr.'s Studio** is a Web3 developer console and trading environment designed for the **Injective Protocol**. It brings together real-time orderbook trading, SDK execution playgrounds, API benchmarking, wallet derivation tools, and AI-powered dApp code generation.
+Describe a smart contract in plain English or Kiswahili, understand it, deploy it to the **Avalanche Fuji testnet**, and use it, with no code required. Built for students, newcomers and vibe coders.
 
----
+> Independent community project, not an official Avalanche product. **Testnet only.** AI-written contracts are unaudited.
 
-## 🌟 Key Features & Tooling
+## What it does
 
-### 1. 🚀 Public Landing Page & Wallet Access Gate
-- **Live Testnet Market Ticker**: Streaming prices, 24h percentage changes, and volume for core Injective pairs (`INJ/USDT`, `ATOM/USDT`, `BTC/USDT`, `ETH/USDT`, `SOL/USDT`).
-- **Wallet Authentication Gate**: Public entry page requiring Web3 wallet authentication (or optional Demo Mode) to unlock the workspace console.
-- **Provider Multi-Connect**: Native support for Keplr, Leap, Cosmostation, and EVM wallets (MetaMask) via EIP-712 typed message signing.
+| Feature | What you get |
+|---|---|
+| **Describe → Build → Deploy** | Write what you want in words. The AI writes the contract, it is compiled and checked (compile errors are fed back to the AI for up to 3 automatic fixes), and you see a plain-language summary: what it does, who controls it, what can go wrong. Deploy to Fuji with your wallet. |
+| **Templates (work without AI)** | Greeter, Attestation Registry (single hashes and Merkle-batch anchoring), Escrow, Chama (rotating savings). |
+| **Use it without code** | After deploying, a page is generated from the contract's ABI so you can read and write to it. |
+| **Explain this** | Paste an error or a Fuji transaction hash and get a plain explanation. Common errors are explained offline in English and Kiswahili; the AI handles the rest. |
+| **Next steps** | Links to the official [Avalanche Builder Hub](https://build.avax.network/console) for the faucet, L1 creation, nodes, Academy and docs. |
 
-### 2. 📊 Real-Time Trading Console & Portfolio
-- **Interactive Depth & Candlestick Charts**: Real-time price action visualizations powered by Recharts.
-- **Spot Orderbook Execution**: Bids and asks depth visualization with sub-second order placement and live execution tracking.
-- **Subaccount & Portfolio Manager**: Multi-asset asset distribution pie charts, transaction logs, and asset transfer controls.
+### What it deliberately does not do
+Creating L1s, running nodes, staking, bridging, the faucet and precompile tools already exist in the Avalanche Builder Hub. This project links to them instead of copying them.
 
-### 3. ⚡ Index API vs. Chain API Explorer
-- **gRPC Benchmarking Engine**: Compare response latencies, payload sizes, and caching mechanisms between:
-  - **Indexer API**: Off-chain relational indexer for streaming orderbook depth, trade logs, and account histories via WebSockets/Redis.
-  - **Chain API**: On-chain Tendermint & Cosmos SDK node queries for bank balances, account sequence numbers, and CosmWasm contract execution.
-- **Visual Flow Diagrams**: Interactive architecture flow mapping out dApp client interactions.
+## Run it in VS Code
 
-### 4. 💻 Injective TypeScript SDK Playground
-- **Executable Code Snippets**: Live sandbox running `@injectivelabs/sdk-ts`, `@injectivelabs/networks`, and `@injectivelabs/wallet-ts`.
-- **Interactive Parameters**: Test market orderbook requests, Cosmos bank balance queries, subaccount transfers, and derivative position fetching.
-- **Real-Time Console Output**: View raw JSON responses and execution logs directly in the UI.
+Requires Node.js 20+.
 
-### 5. 🤖 AI dApp Bootstrapper (Gemini 3.6 Flash)
-- **Instant Code Generator**: Built-in AI engine powered by `@google/genai` (Gemini 3.6 Flash) that generates full-stack Injective TypeScript boilerplate.
-- **Architecture Templates**:
-  - Decentralized Spot DEX Frontend
-  - Perpetual Futures Trading Bot
-  - CosmWasm Smart Contract Frontend
-  - Cross-Chain IBC & Bridge Manager
-- **Multi-File Preview & One-Click Copy**: Inspect generated components, API helpers, and setup commands.
+```bash
+npm install
+cp .env.example .env     # then edit .env
+npm run dev              # http://localhost:3000
+```
 
-### 6. 🔐 Wallet & EIP-712 Signer Hub
-- **Bech33 ↔ Eth Hex Address Converter**: Convert Injective native addresses (`inj1...`) to their derived Ethereum Hex equivalents (`0x...`) using BIP44 Coin Type `60'`.
-- **EIP-712 Typed Data Signer**: Construct and test off-chain domain-typed signatures for MetaMask and Ethermint compatibility.
-- **MsgSend Dispatcher**: Broadcast on-chain token transactions directly through Injective Chain APIs.
-- **Testnet INJ Faucet**: Instant top-up mechanism to request +10.0 Testnet INJ for testing.
+In `.env`:
 
----
+- `GEMINI_API_KEY` enables describe-a-contract and AI explanations (templates and the rule-based explainer work without it).
+- `PRIVATE_KEY` is only for the command-line deploy below.
 
-## 🛠️ Technology Stack
+### Deploy from your machine (command line)
 
-- **Frontend**: React 18, Vite, TypeScript, Tailwind CSS, Lucide React, Recharts
-- **Backend Service**: Node.js, Express, `@google/genai` (Gemini 3.6 Flash)
-- **Web3 Ecosystem**: `@injectivelabs/sdk-ts`, `@injectivelabs/networks`, `@injectivelabs/wallet-ts`, `@injectivelabs/utils`
+Use a **throwaway wallet that only holds Fuji test AVAX**. Never put a mainnet key or a seed phrase in `.env`. The key is read locally, never printed, never sent anywhere except to sign your transaction, and `.env` is git-ignored.
 
----
-
-## 🚦 Getting Started
-
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
-
-### Installation & Execution
-
-1. **Install Dependencies**:
+1. Get test AVAX for that wallet from the faucet in the [Builder Console](https://build.avax.network/console).
+2. Check without sending anything:
    ```bash
-   npm install
+   npm run deploy -- greeter "Hello Avalanche" --dry-run
    ```
-
-2. **Environment Configuration**:
-   Create a `.env` file (or set environment variables) for Gemini AI features:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```
-
-3. **Start Development Server**:
+3. Deploy:
    ```bash
-   npm run dev
+   npm run deploy -- greeter "Hello Avalanche"
+   npm run deploy -- attestation-registry
+   npm run deploy -- escrow 0xWORKER 0xARBITER --value 0.1
+   npm run deploy -- chama '["0xA…","0xB…","0xC…"]' 100000000000000000
+   npm run deploy -- ./MyContract.sol            # your own single-file contract (no imports)
    ```
+   Results are saved to `deployments/fuji.json` (git-ignored).
 
-4. **Production Build & Launch**:
-   ```bash
-   npm run build
-   npm start
-   ```
+### Deploy from the browser
+Connect Core or MetaMask, switch to Fuji, and deploy from the Build tab. The wallet signs; the server never sees a key.
 
----
+## Scripts
 
-## 📜 License
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the app and API |
+| `npm test` | Contract and helper tests (local in-memory chain) |
+| `npm run compile` | Compile all templates and print warnings |
+| `npm run deploy -- …` | Deploy to Fuji from your machine |
+| `npm run lint` | Type-check |
+| `npm run build` / `npm start` | Production build and server |
 
-Distributed under the MIT License. Built for the Injective developer community.
+## How it is built
+
+- `contracts/templates/` — the Solidity templates.
+- `server/` — Express API: compile (solc-js, no network needed), AI generation with a compile-and-repair loop, error explanations.
+- `shared/` — code used by both the server and the browser: chain config, argument parsing, offline error rules.
+- `src/` — React + Tailwind interface, `viem` for wallet and chain access.
+- `scripts/` — command-line compile and deploy.
+- `tests/` — Vitest, using an in-memory Ganache chain.
+
+## Known limits
+
+- Fuji explorer links use `https://explorer-test.avax.network/c-chain`; if its URL layout changes, edit `shared/chain.ts` or set `VITE_FUJI_EXPLORER_URL`.
+- Generated contracts must be a single file with no imports.
+- The Kiswahili text is a first draft and should be reviewed by a native speaker. The interface labels are English; the language switch applies to explanations.
+- Static checks flag a few risky patterns but are **not** a security audit.
+- Ganache (tests only) is no longer maintained; swap in another in-process EVM if it becomes a problem.
