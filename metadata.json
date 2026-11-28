@@ -1,6 +1,8 @@
 {
   "name": "Jr.'s Studio",
-  "description": "Full-stack Web3 application with Injective TypeScript SDK, Index vs Chain API explorer, wallet integration, real-time trading dashboard, and AI scaffolding tools.",
+  "description": "Beginner-friendly on-ramp for Avalanche: describe a smart contract in plain language, understand it, deploy it to the Fuji testnet, and get plain-language explanations of errors.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
