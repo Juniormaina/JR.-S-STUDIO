@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { HealthResponse, Language, TemplateInfo } from '../../shared/types';
 import { api } from '../lib/api';
 import type { Draft } from '../lib/draft';
+import { toProject, type Project } from '../lib/journey';
 import type { WalletState } from '../lib/wallet';
 import { ContractInteract } from './ContractInteract';
 import { DeployPanel, type Deployed } from './DeployPanel';
@@ -17,9 +18,11 @@ interface Props {
   wallet: WalletState;
   language: Language;
   onExplain: (text: string) => void;
+  onProject: (p: Project) => void;
+  onContinue: () => void;
 }
 
-export function Build({ wallet, language, onExplain }: Props) {
+export function Build({ wallet, language, onExplain, onProject, onContinue }: Props) {
   const [health, setHealth] = useState<HealthResponse>();
   const [templates, setTemplates] = useState<TemplateInfo[]>([]);
   const [mode, setMode] = useState<'describe' | 'template'>('template');
@@ -36,6 +39,11 @@ export function Build({ wallet, language, onExplain }: Props) {
     }).catch((e: Error) => setError(e.message));
     api.templates().then(setTemplates).catch(() => {});
   }, []);
+
+  const handleDeployed = (d: Deployed) => {
+    setDeployed(d);
+    if (draft) onProject(toProject(d, draft));
+  };
 
   const reset = () => {
     setError(undefined);
@@ -143,13 +151,13 @@ export function Build({ wallet, language, onExplain }: Props) {
       {error && <Notice tone="error">{error}</Notice>}
 
       {draft && (
-        <DraftView draft={draft} wallet={wallet} onExplain={onExplain} deployed={deployed} onDeployed={setDeployed} />
+        <DraftView draft={draft} wallet={wallet} onExplain={onExplain} deployed={deployed} onDeployed={handleDeployed} onContinue={onContinue} />
       )}
     </div>
   );
 }
 
-function DraftView({ draft, wallet, onExplain, deployed, onDeployed }: { draft: Draft; wallet: WalletState; onExplain: (t: string) => void; deployed?: Deployed; onDeployed: (d: Deployed) => void }) {
+function DraftView({ draft, wallet, onExplain, deployed, onDeployed, onContinue }: { draft: Draft; wallet: WalletState; onExplain: (t: string) => void; deployed?: Deployed; onDeployed: (d: Deployed) => void; onContinue: () => void }) {
   const [showCode, setShowCode] = useState(false);
   const { result, plain } = draft;
 
@@ -222,6 +230,14 @@ function DraftView({ draft, wallet, onExplain, deployed, onDeployed }: { draft: 
       </div>
 
       {result.ok && result.compiled && !deployed && <DeployPanel compiled={result.compiled} wallet={wallet} onDeployed={onDeployed} onExplain={onExplain} />}
+
+      {deployed && (
+        <Notice tone="ok">
+          <p className="font-medium">Deployed. That is the middle of the journey, not the end.</p>
+          <p className="mt-1">Next: test it, verify the source, connect an app and check whether it is ready for mainnet.</p>
+          <Button className="mt-2" onClick={onContinue}>Continue the learning path →</Button>
+        </Notice>
+      )}
 
       {deployed && <ContractInteract address={deployed.address} abi={deployed.compiled.abi} name={deployed.compiled.contractName} wallet={wallet} onExplain={onExplain} />}
     </div>

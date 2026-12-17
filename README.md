@@ -8,6 +8,8 @@ Describe a smart contract in plain English or Kiswahili, understand it, deploy i
 
 | Feature | What you get |
 |---|---|
+| **Learn** | Eight short lessons from a first wallet to mainnet readiness: build, deploy, test, verify, connect an app, review, launch plan. Each has a checklist and a quick check. Progress is saved in the browser. |
+| **Tools for your own contract** | After you deploy: a test plan from its actions, Standard JSON input and settings for source verification, starter viem code, and a downloadable readiness report. |
 | **Describe → Build → Deploy** | Write what you want in words. The AI writes the contract and it is compiled and checked (compile errors are fed back to the AI for up to 3 automatic fixes). You see a plain-language summary first: what it does, who controls it, what can go wrong. Then deploy to Fuji with your wallet. |
 | **Templates (no AI needed)** | Greeter, Attestation Registry (single hashes and Merkle-batch anchoring), Escrow, Chama (rotating savings). |
 | **Use it without code** | After deploying, a page is generated from the contract so you can read and write to it. |
@@ -72,7 +74,9 @@ Edit `.env`:
 
 ## Status and known limits
 
-- **Tested:** contracts on an in-memory chain, the compiler and helpers (19 tests), and a browser run with a mock wallet on a local chain. **Not covered by automated tests:** live AI calls and real Fuji deployments.
+- There is no mainnet deploy button. The mainnet lesson is a readiness checklist, and ticked boxes are self-reported, not an audit.
+- Source verification is manual on the explorer. The downloaded input is tested to rebuild the same bytecode, but an actual submission to Snowtrace has not been tried. Lesson text is English only.
+- **Tested:** contracts on an in-memory chain, the compiler and helpers (24 tests), and a browser run with a mock wallet on a local chain. **Not covered by automated tests:** live AI calls and real Fuji deployments.
 - The Fuji explorer URL layout (`shared/chain.ts`) is taken from the Avalanche docs and not verified against every page type. Override it if links 404.
 - Generated contracts must be one file with no imports.
 - Kiswahili text is a first draft and needs review by a native speaker. Interface labels are English; the language switch applies to explanations.

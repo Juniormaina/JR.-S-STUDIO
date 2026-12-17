@@ -13,13 +13,16 @@ export function Home({ setTab }: { setTab: (t: Tab) => void }) {
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
       <div className="max-w-3xl space-y-4">
         <p className="text-sm font-medium text-[#e84142]">For students, newcomers and vibe coders</p>
-        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">From idea to a working Avalanche contract in minutes.</h1>
+        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">Learn to ship on Avalanche, from first idea to mainnet-ready.</h1>
         <p className="text-lg text-gray-400">
-          Jr.&apos;s Studio is the gentle on-ramp. Describe what you want, see it explained, and deploy it to the Fuji testnet. When you outgrow it, we hand you
-          to the official Avalanche Builder Hub for L1s, nodes and everything else.
+          Writing the contract is only the start. Follow a short, plain-language path: build it, deploy it to the Fuji testnet, test it, verify it, connect an app
+          and check honestly whether it is ready for real money.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Button onClick={() => setTab('build')}>Build a contract</Button>
+          <Button onClick={() => setTab('learn')}>Start learning</Button>
+          <Button variant="secondary" onClick={() => setTab('build')}>
+            Build a contract
+          </Button>
           <Button variant="secondary" onClick={() => setTab('explain')}>
             I have an error to understand
           </Button>

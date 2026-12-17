@@ -96,6 +96,11 @@ export function compileSource(source: string, preferredName?: string): CompileRe
       contractName: chosen[0],
       abi: chosen[1].abi,
       bytecode: `0x${chosen[1].evm.bytecode.object}`,
+      verify: {
+        standardInput: JSON.stringify(input, null, 2),
+        // solc-js reports "0.8.x+commit.abc.Emscripten.clang"; explorers expect "v0.8.x+commit.abc".
+        compilerVersion: `v${solc.version().replace(/\.Emscripten.*$/, '')}`,
+      },
     },
     errors: [],
     warnings,

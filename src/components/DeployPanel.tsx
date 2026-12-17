@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Address } from 'viem';
+import { encodeAbiParameters, type Address } from 'viem';
 import { avaxToWei, coerceArg } from '../../shared/args';
 import { txUrl } from '../../shared/chain';
 import type { CompiledContract } from '../../shared/types';
@@ -11,6 +11,8 @@ export interface Deployed {
   address: Address;
   hash: string;
   compiled: CompiledContract;
+  /** ABI-encoded constructor settings (no 0x), needed to verify the source on an explorer. */
+  constructorArgs: string;
 }
 
 interface Props {
@@ -39,13 +41,14 @@ export function DeployPanel({ compiled, wallet, onDeployed, onExplain }: Props) 
       if (!wallet.onFuji) throw new Error('Wrong network: switch your wallet to Avalanche Fuji (chain 43113).');
       const args = inputs.map((inp, i) => coerceArg(inp.type, vals[i] ?? ''));
       const value = payable && valueAvax ? avaxToWei(valueAvax) : undefined;
+      const constructorArgs = inputs.length ? encodeAbiParameters(inputs, args).slice(2) : '';
       setBusy('Confirm in your wallet…');
       const h = await wallet.walletClient.deployContract({ abi: compiled.abi, bytecode: compiled.bytecode, args, value } as never);
       setHash(h);
       setBusy('Waiting for the network to confirm…');
       const receipt = await publicClient.waitForTransactionReceipt({ hash: h });
       if (receipt.status !== 'success' || !receipt.contractAddress) throw new Error('execution reverted: the deployment failed');
-      onDeployed({ address: receipt.contractAddress, hash: h, compiled });
+      onDeployed({ address: receipt.contractAddress, hash: h, compiled, constructorArgs });
     } catch (e) {
       setError(errorText(e));
     } finally {
