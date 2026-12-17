@@ -15,3 +15,27 @@ body {
 ::-webkit-scrollbar-track { background: #101012; }
 ::-webkit-scrollbar-thumb { background: #26262a; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 1.5px solid var(--brand);
+  border-radius: 9999px;
+  animation: ripple 0.8s ease-out forwards;
+}
+
+@keyframes ripple {
+  from { transform: scale(0.3); opacity: 0.7; }
+  to { transform: scale(7); opacity: 0; }
+}
+
+.pour {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(232 65 66 / 0.2), rgb(232 65 66 / 0.07));
+  border-top: 2px solid rgb(232 65 66 / 0.45);
+}

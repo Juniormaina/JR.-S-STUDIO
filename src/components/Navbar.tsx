@@ -2,10 +2,11 @@ import type { Language } from '../../shared/types';
 import type { WalletState } from '../lib/wallet';
 import { Button, shortAddress } from './ui';
 
-export type Tab = 'home' | 'build' | 'explain' | 'next';
+export type Tab = 'home' | 'learn' | 'build' | 'explain' | 'next';
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'home', label: 'Home' },
+  { id: 'learn', label: 'Learn' },
   { id: 'build', label: 'Build' },
   { id: 'explain', label: 'Explain this' },
   { id: 'next', label: 'Next steps' },
@@ -30,12 +31,12 @@ export function Navbar({ tab, setTab, wallet, language, setLanguage }: Props) {
           </span>
         </button>
 
-        <nav className="flex items-center gap-1">
+        <nav className="order-last flex w-full items-center gap-1 overflow-x-auto sm:order-none sm:w-auto">
           {TABS.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-lg px-3 py-1.5 text-sm ${tab === t.id ? 'bg-[#1c1c1f] text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm ${tab === t.id ? 'bg-[#1c1c1f] text-white' : 'text-gray-400 hover:text-white'}`}
             >
               {t.label}
             </button>

@@ -12,6 +12,8 @@ export interface CompiledContract {
   contractName: string;
   abi: Abi;
   bytecode: `0x${string}`;
+  /** What a block explorer needs to verify the source of this exact build. */
+  verify: { standardInput: string; compilerVersion: string };
 }
 
 export interface CompileResponse {
