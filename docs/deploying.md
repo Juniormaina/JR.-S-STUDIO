@@ -54,3 +54,14 @@ The **Explain this** tab covers many of these errors offline, in English and Kis
 npm run build
 npm start        # serves the built app on PORT (default 3000)
 ```
+
+
+## Hosting on Vercel
+
+The pages and the API both deploy to Vercel. The endpoints in `docs/api.md` run as serverless functions from the `api/` folder, configured by `vercel.json`. The local server (`npm run dev`) uses the same logic from `server/handlers.ts`.
+
+1. Import the repository into Vercel. Defaults for a Vite project are fine.
+2. Add `GEMINI_API_KEY` under Project Settings > Environment Variables if you want describe-a-contract and AI explanations. Templates and the offline explainer work without it.
+3. Redeploy. Open `/api/health` on your site: it should answer `{"ok":true,...}`.
+
+Notes: the first request after a quiet period is slow because the Solidity compiler has to load. Functions are limited to 60 seconds, which is enough for most AI requests but not guaranteed for the three-attempt repair loop. There is no rate limiting, so read [security.md](security.md) before sharing the URL widely.
