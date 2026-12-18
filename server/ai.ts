@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import type { ExplainResponse, GenerateResponse, Language, PlainSummary, WalkthroughStep } from '../shared/types';
-import { explainWithRules, genericExplanation } from '../shared/rules';
-import { compileSource } from './compile';
+import { explainWithRules, genericExplanation } from '../shared/rules.js';
+import { compileSource } from './compile.js';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 const MAX_ATTEMPTS = 3;
